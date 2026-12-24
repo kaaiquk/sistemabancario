@@ -4,7 +4,7 @@
 
 int main (){
     int novousuario=0, tentativas=5, opc=0;
-    char containdef[20], senhaindef[20], conta[20], senha[20];
+    char containdef[256], senhaindef[64], conta[256], senha[64];
 
     sqlite3 *db;
 
@@ -14,12 +14,33 @@ int main (){
         return 1;
     }
 
-    // Aqui você coloca a criação das tabelas SQL
+    // Ativa as chaves estrangeiras
+    sqlite3_exec(db, "PRAGMA foreign_keys = ON;",
+                NULL, NULL, NULL);
 
-    // Aqui começa seu sistema de cadastro e login
+    // Criação das tabelas SQL
 
-    // Depois vem o menu bancário
+    const char *sql =
+    "CREATE TABLE IF NOT EXISTS usuarios ("
+    "id INTEGER PRIMARY KEY,"
+    "email TEXT NOT NULL COLLATE NOCASE UNIQUE,"
+    "senha_hash TEXT NOT NULL,"
+    "saldo_centavos INTEGER NOT NULL DEFAULT 0"
+    " CHECK (saldo_centavos >= 0)"
+    ");"
 
+    "CREATE TABLE IF NOT EXISTS transferencias ("
+    "id INTEGER PRIMARY KEY,"
+    "remetente_id INTEGER NOT NULL,"
+    "destinatario_id INTEGER NOT NULL,"
+    "valor_centavos INTEGER NOT NULL CHECK(valor_centavos > 0),"
+    "data TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,"
+    "FOREIGN KEY(remetente_id) REFERENCES usuarios(id),"
+    "FOREIGN KEY(destinatario_id) REFERENCES usuarios(id),"
+    "CHECK(remetente_id <> destinatario_id)"
+    ");";
+
+    // Aqui começa o sistema de cadastro e login
     printf("=======BUCK ME=======\n");
 
     // Loop para registro e login do usuário
@@ -27,15 +48,15 @@ int main (){
         if (novousuario==0){
             printf("Registro de novo usuario\n");
             printf("\nDigite um email para a conta: ");
-            scanf("%19s", containdef);
+            scanf("%255s", containdef);
             printf("\nDigite uma senha para a conta: ");
-            scanf("%19s", senhaindef);
+            scanf("%63s", senhaindef);
             novousuario=1;
         } else {
             printf("\nDigite o email da conta: ");
-            scanf("%19s", conta);
+            scanf("%255s", conta);
             printf("\nDigite a senha da conta: ");
-            scanf("%19s", senha);
+            scanf("%63s", senha);
             // Verifica se o login foi bem-sucedido
             if (strcmp(conta, containdef) == 0 && strcmp(senha, senhaindef) == 0){
                 printf("\nLogin bem sucedido!\n");
