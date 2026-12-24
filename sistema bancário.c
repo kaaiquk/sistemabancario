@@ -9,7 +9,7 @@ int main (){
     sqlite3 *db;
 
     // Abre ou cria o banco de dados
-    if (sqlite3_open("buckme.db", &db) != SQLITE_OK) {
+    if (sqlite3_open("fractalbank.db", &db) != SQLITE_OK) {
         printf("Erro ao abrir banco de dados!\n");
         return 1;
     }
@@ -41,7 +41,7 @@ int main (){
     ");";
 
     // Aqui começa o sistema de cadastro e login
-    printf("=======BUCK ME=======\n");
+    printf("=======FRACTAL BANK=======\n");
 
     // Loop para registro e login do usuário
     while (strcmp(conta, containdef) != 0 || strcmp(senha, senhaindef) != 0){
@@ -74,7 +74,7 @@ int main (){
     }
 
     printf("\n=========================\n");
-    printf("Obrigado por usar o Buck Me!\n");
+    printf("Obrigado por usar o Fractal Bank!\n");
     printf("Desenvolvido por: Kaique Santos\n");
     printf("=========================\n");
 
